@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير منصة VortexCharge | البورتفوليو الرسمي</title>
+    <!-- خط تجوال العربي العصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ربط ملف التصميم المنفصل -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية المفرقعات التفاعلية -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- إضاءات خلفية جمالية -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="portfolio-container">
+        <!-- البطاقة الرئيسية (Hero Profile) -->
+        <header class="hero-card">
+            <div class="avatar-ring">
+                <div class="avatar">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <span class="status-dot" title="متاح الآن"></span>
+            </div>
+
+            <div class="badge-owner">
+                <i class="fa-solid fa-bolt"></i> المؤسس والمدير التنفيذي
+            </div>
+
+            <h1 class="main-title">مدير منصة <span class="brand-gradient">VortexCharge</span></h1>
+            <p class="subtitle">
+                رائد أعمال ومدير منصة متخصصة في شحن الألعاب والتطبيقات والخدمات الرقمية الفورية بأعلى معايير الأمان والسرعة.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="https://votrexcharge.com" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-globe"></i> زيارة الموقع
+                </a>
+                <button id="burst-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> أطلق مفرقعات!
+                </button>
+            </div>
+        </header>
+
+        <!-- قسم الإحصائيات السريعة -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-rocket"></i>
+                <h3>+1000</h3>
+                <p>طلب شحن ناجح</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>100%</h3>
+                <p>أمان وموثوقية</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>24/7</h3>
+                <p>دعم فوري متواصل</p>
+            </div>
+        </section>
+
+        <!-- قسم أبرز الخدمات -->
+        <section class="services-section">
+            <h2 class="section-title"><i class="fa-solid fa-fire"></i> ما أقدمه عبر المنصة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3>شحن الألعاب</h3>
+                    <p>شحن فوري ومضمون لأشهر الألعاب مثل ببجي موبايل وفري فاير بأفضل الأسعار.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>شحن التطبيقات</h3>
+                    <p>شحن تطبيقات البث المباشر والتواصل الاجتماعي مثل بيغو لايف وغيرها بسرعة عالية.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>أتمتة وطلبات ذكية</h3>
+                    <p>نظام متكامل لإدارة الفواتير والطلبات الفورية وربط سلس لتجربة مستخدم مريحة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة وروابط التواصل -->
+        <footer class="footer-card">
+            <p>تواصل معي مباشرة عبر المنصات الرسمية</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="social-btn" title="تيليجرام"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-btn" title="إنستغرام"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p class="copyright">© 2026 جميع الحقوق محفوظة لـ <span>VortexCharge</span></p>
+        </footer>
+    </div>
+
+    <!-- كود المفرقعات التفاعلي (Fireworks Engine) -->
+    <script>
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#20df7f', '#00ffaa', '#00f0ff', '#a8ff78', '#ffd700', '#ff4d7d'];
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.5 + 1.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.size = Math.random() * 3 + 1.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.06; // جاذبية خفيفة
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(7, 11, 13, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // إطلاق مفرقعات تلقائية عند فتح الصفحة وكل ثانيتين
+        setInterval(() => {
+            const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+            const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.1;
+            createFirework(x, y);
+        }, 1800);
+
+        // إطلاق مفرقعات عند النقر في أي مكان بالشاشة
+        window.addEventListener('click', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        // زر "أطلق مفرقعات!" يطلق 5 دفعات دفعة واحدة
+        document.getElementById('burst-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * (canvas.width * 0.7) + canvas.width * 0.15;
+                    const y = Math.random() * (canvas.height * 0.4) + canvas.height * 0.1;
+                    createFirework(x, y);
+                }, i * 180);
+            }
+        });
+
+        animate();
+        // دفعة ترحيبية أول ما تفتح الصفحة
+        setTimeout(() => createFirework(window.innerWidth * 0.5, window.innerHeight * 0.25), 300);
+        setTimeout(() => createFirework(window.innerWidth * 0.3, window.innerHeight * 0.35), 600);
+        setTimeout(() => createFirework(window.innerWidth * 0.7, window.innerHeight * 0.3), 900);
+    </script>
+</body>
+</html>
